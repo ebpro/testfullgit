@@ -28,7 +28,7 @@ jobs:
   # This job build, test, package and deploy the artefact
   maven-build:
     # The tags on the runner
-    runs-on: [self-hosted, Linux]
+    runs-on: ebpro-org
     steps:
       #we get the content of the repository    -
       - name: Checkout repository and submodules
@@ -38,7 +38,7 @@ jobs:
 
   # This job runs sonar aga int the build for every branches
   maven-sonar:
-    runs-on: [self-hosted, Linux]
+    runs-on: ebpro-org
     needs: maven-build
     steps:
       - name: Run Sonar
@@ -46,7 +46,7 @@ jobs:
 
   # This job publish the website for develop branch
   maven-site:
-    runs-on: [self-hosted, Linux]
+    runs-on: ebpro-org
     needs: maven-build
     # Develop branch only
     if: github.ref == 'refs/heads/develop'
